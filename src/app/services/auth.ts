@@ -1,20 +1,8 @@
-import { HttpClient } from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-
-interface AuthTokens {
-  access: string;
-  refresh: string;
-}
-
-interface CurrentUser {
-  id: number;
-  username: string;
-  email: string;
-  first_name: string | null;
-  last_name: string | null;
-  groups: string[];
-}
+import {CurrentUser} from '../interfaces/CurrentUser';
+import {AuthTokens} from '../interfaces/AuthTokens';
 
 @Injectable({
   providedIn: 'root',
@@ -56,9 +44,6 @@ export class Auth {
 
   getCurrentUser() {
     const accessToken = this.getAccessToken();
-    if (!accessToken) {
-      throw new Error('The access token does not exist');
-    }
     return this.http.get<CurrentUser>(`${this.apiUrl}me/`, {
       headers: {
         Authorization: `Bearer ${accessToken}`, // Eventually, use Angular HTTP interceptor

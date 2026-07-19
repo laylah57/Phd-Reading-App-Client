@@ -31,7 +31,6 @@ export class Login {
       this.auth.login(email, password).subscribe({
         next: (tokens) => {
           this.auth.saveTokens(tokens);
-          console.log(tokens)
           this.auth.getCurrentUser().subscribe({
             next: () => this.router.navigate([""]),
             error: (error) => console.error(error),
