@@ -1,3 +1,153 @@
 <main class="d-flex flex-grow-1 bg-white rounded-2 p-4 me-2 mb-2 shadow-sm">
-  <p>Main content</p>
+  <form [formGroup]="addReadingItemForm" (submit)="onSubmit()">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        type="text"
+        name="title"
+        class="form-control"
+        id="title"
+        formControlName="title"
+        [class.is-invalid]="addReadingItemForm.get('title')?.invalid && addReadingItemForm.get('title')?.touched"
+      >
+      <div
+        class="invalid-feedback d-block feedback-height-override"
+        [class.invisible]="!(addReadingItemForm.get('title')?.invalid &&
+        addReadingItemForm.get('title')?.touched)"
+      >
+        @if(addReadingItemForm.get('title')?.errors?.['required'] && addReadingItemForm.get('title')?.touched){
+          Title is required
+        }
+        @if(addReadingItemForm.get('title')?.errors?.['minlength'] && addReadingItemForm.get('title')?.touched){
+          Minimum 10 characters
+        }
+        @if(addReadingItemForm.get('title')?.errors?.['maxlength'] && addReadingItemForm.get('title')?.touched){
+          Maximum 30 characters
+        }
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="subtitle">Subtitle</label>
+      <input
+        type="text"
+        name="subtitle"
+        class="form-control"
+        id="subtitle"
+        formControlName="subtitle"
+        [class.is-invalid]="addReadingItemForm.get('subtitle')?.invalid && addReadingItemForm.get('subtitle')?.touched"
+      >
+      <div
+        class="invalid-feedback d-block feedback-height-override"
+        [class.invisible]="!(addReadingItemForm.get('subtitle')?.invalid &&
+        addReadingItemForm.get('subtitle')?.touched)"
+      >
+        @if(addReadingItemForm.get('subtitle')?.errors?.['minlength'] && addReadingItemForm.get('subtitle')?.touched){
+          Minimum 10 characters
+        }
+        @if(addReadingItemForm.get('subtitle')?.errors?.['maxlength'] && addReadingItemForm.get('subtitle')?.touched){
+          Maximum 30 characters
+        }
+      </div>
+    </div>
+    <div class="form-group">
+      <p>Author</p>
+      <label for="author-first-name">First name</label>
+      <input
+        type="text"
+        name="author-first-name"
+        class="form-control"
+        id="author-first-name"
+        formControlName="firstName"
+        [class.is-invalid]="addReadingItemForm.get('firstName')?.invalid &&
+        addReadingItemForm.get('firstName')?.touched"
+      >
+      <div
+        class="invalid-feedback d-block feedback-height-override"
+        [class.invisible]="!(addReadingItemForm.get('firstName')?.invalid &&
+        addReadingItemForm.get('firstName')?.touched)"
+      >
+        @if(addReadingItemForm.get('firstName')?.errors?.['minlength'] && addReadingItemForm.get('firstName')?.touched){
+          Minimum 2 characters
+        }
+        @if(addReadingItemForm.get('firstName')?.errors?.['maxlength'] && addReadingItemForm.get('firstName')?.touched){
+          Maximum 30 characters
+        }
+      </div>
+      <label for="author-last-name">Last name</label>
+      <input
+        type="text"
+        name="author-last-name"
+        class="form-control"
+        id="author-last-name"
+        formControlName="lastName"
+        [class.is-invalid]="addReadingItemForm.get('lastName')?.invalid && addReadingItemForm.get('lastName')?.touched"
+      >
+      <div
+        class="invalid-feedback d-block feedback-height-override"
+        [class.invisible]="!(addReadingItemForm.get('lastName')?.invalid &&
+        addReadingItemForm.get('lastName')?.touched)"
+      >
+        @if(addReadingItemForm.get('lastName')?.errors?.['required'] && addReadingItemForm.get('lastName')?.touched){
+          Last name is required
+        }
+        @if(addReadingItemForm.get('lastName')?.errors?.['minlength'] && addReadingItemForm.get('lastName')?.touched){
+          Minimum 2 characters
+        }
+        @if(addReadingItemForm.get('lastName')?.errors?.['maxlength'] && addReadingItemForm.get('lastName')?.touched){
+          Maximum 30 characters
+        }
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="year-published">Year published</label>
+      <input
+        type="text"
+        name="year-published"
+        class="form-control"
+        id="year-published"
+        formControlName="yearPublished"
+        [class.is-invalid]="addReadingItemForm.get('yearPublished')?.invalid &&
+        addReadingItemForm.get('yearPublished')?.touched"
+      >
+      <div
+        class="invalid-feedback d-block feedback-height-override"
+        [class.invisible]="!(addReadingItemForm.get('yearPublished')?.invalid &&
+        addReadingItemForm.get('yearPublished')?.touched)"
+      >
+        @if(addReadingItemForm.get('yearPublished')?.errors?.['invalidDate'] &&
+        addReadingItemForm.get('yearPublished')?.touched){
+          The publication year cannot be after today
+        }
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="tag">Tags</label>
+      <input
+        type="text"
+        name="tag"
+        class="form-control"
+        id="tag"
+        formControlName="tags"
+        [class.is-invalid]="addReadingItemForm.get('tags')?.invalid && addReadingItemForm.get('tags')?.touched"
+      >
+      <div
+        class="invalid-feedback d-block feedback-height-override"
+        [class.invisible]="!(addReadingItemForm.get('tags')?.invalid && addReadingItemForm.get('tags')?.touched)"
+      >
+        @if(addReadingItemForm.get('tags')?.errors?.['minlength'] && addReadingItemForm.get('tags')?.touched){
+          Minimum 5 characters
+        }
+        @if(addReadingItemForm.get('tags')?.errors?.['maxlength'] && addReadingItemForm.get('tags')?.touched){
+          Maximum 30 characters
+        }
+      </div>
+    </div>
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="!addReadingItemForm.valid"
+    >
+      Submit
+    </button>
+  </form>
 </main>

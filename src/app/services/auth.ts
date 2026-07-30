@@ -1,22 +1,18 @@
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import {CurrentUser} from '../interfaces/CurrentUser';
-import {AuthTokens} from '../interfaces/AuthTokens';
+import { CurrentUser } from '../interfaces/CurrentUser';
+import { AuthTokens } from '../interfaces/AuthTokens';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
   private http = inject(HttpClient);
-  private router = inject(Router)
+  private router = inject(Router);
   private apiUrl = 'http://127.0.0.1:8000/';
 
   login(email: string, password: string) {
-    const res = this.http.post<AuthTokens>(`${this.apiUrl}token/`, {
-      email,
-      password,
-    })
     return this.http.post<AuthTokens>(`${this.apiUrl}token/`, {
       email,
       password,
@@ -51,7 +47,7 @@ export class Auth {
     });
   }
 
-  isLoggedIn() {
-    return !!this.getAccessToken() // Same as this.getAcessToken() ? true : false
+  hasAuthenticatedUser() {
+    return this.getCurrentUser();
   }
 }

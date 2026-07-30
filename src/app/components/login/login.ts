@@ -12,17 +12,17 @@ import { Router } from '@angular/router';
 })
 export class Login {
   private auth = inject(Auth);
-  private router = inject(Router)
+  private router = inject(Router);
 
   loginForm = new FormGroup({
-    email: new FormControl("", [Validators.required, Validators.email]), // Decide what should be the minimum length
+    email: new FormControl('', [Validators.required, Validators.email]), // Decide what should be the minimum length
     // of the username
-    password: new FormControl("", [Validators.required, Validators.minLength(6)]),
+    password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
 
   onSubmit() {
     if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched(); // Errors appear on all field if submit button clicked while invalid
+      this.loginForm.markAllAsTouched(); // Errors appear on all fields if submit button clicked while invalid
       return;
     } else {
       const email = this.loginForm.controls.email.value ?? ''; // Value ?? empty string for type reasons.
@@ -32,7 +32,7 @@ export class Login {
         next: (tokens) => {
           this.auth.saveTokens(tokens);
           this.auth.getCurrentUser().subscribe({
-            next: () => this.router.navigate([""]),
+            next: () => this.router.navigate(['']),
             error: (error) => console.error(error),
           });
         },
