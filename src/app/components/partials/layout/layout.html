@@ -1,0 +1,17 @@
+<div class="min-vh-100 d-flex flex-column app-shell">
+  <header class="border-bottom bg-white">
+    <app-header
+      class="container-fluid d-flex justify-content-between align-items-center px-4 py-3"
+    ></app-header>
+  </header>
+  <div class="container-fluid flex-grow-1 d-flex px-0">
+    <div class="row g-0 flex-grow-1 w-100">
+      <app-sidebar class="col-12 col-lg-2 d-flex"></app-sidebar>
+      <main class="col-12 col-lg-10 d-flex">
+        <div class="flex-grow-1 p-3 p-lg-4">
+          <router-outlet />
+        </div>
+      </main>
+    </div>
+  </div>
+</div>

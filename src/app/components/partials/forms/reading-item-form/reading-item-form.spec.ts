@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Dashboard } from './dashboard';
+import { ReadingItemForm } from './reading-item-form';
 
-describe('Dashboard', () => {
-  let component: Dashboard;
-  let fixture: ComponentFixture<Dashboard>;
+describe('ReadingItemForm', () => {
+  let component: ReadingItemForm;
+  let fixture: ComponentFixture<ReadingItemForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Dashboard],
+      imports: [ReadingItemForm],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Dashboard);
+    fixture = TestBed.createComponent(ReadingItemForm);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

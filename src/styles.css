@@ -1,7 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
-@import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+@import '../node_modules/bootstrap-icons/font/bootstrap-icons.css';
+
+body {
+  background-color: #eef3f8;
+  color: #1f2937;
+}
 
 .light-bg {
   background-color: #f8fafd;
 }
 
+.form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgb(13 110 253 / 12%);
+}
+
+.feedback-height-override {
+  min-height: 1.25rem;
+}

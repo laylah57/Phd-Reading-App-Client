@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { Auth } from '../../services/auth';
+import { Auth } from '../../../services/auth/auth';
 import { Router } from '@angular/router';
 
 @Component({

@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { CurrentUser } from '../interfaces/CurrentUser';
-import { AuthTokens } from '../interfaces/AuthTokens';
+import { CurrentUser } from '../../interfaces/CurrentUser';
+import { AuthTokens } from '../../interfaces/AuthTokens';
 
 @Injectable({
   providedIn: 'root',

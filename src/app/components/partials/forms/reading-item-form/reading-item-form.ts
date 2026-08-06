@@ -1,14 +1,20 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import dateValidator from '../../validators/date-validator';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import dateValidator from '../../../../validators/date-validator';
 
 @Component({
-  selector: 'app-main',
-  imports: [ReactiveFormsModule],
-  templateUrl: './main.html',
-  styleUrl: './main.css',
+  selector: 'app-reading-item-form',
+  imports: [FormsModule, ReactiveFormsModule],
+  templateUrl: './reading-item-form.html',
+  styleUrl: './reading-item-form.css',
 })
-export class Main {
+export class ReadingItemForm {
   addReadingItemForm = new FormGroup({
     title: new FormControl('', [
       Validators.required,

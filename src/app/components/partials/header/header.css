@@ -1,0 +1,13 @@
+:host {
+  min-height: 4.25rem;
+}
+
+.user-menu-button {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.user-menu {
+  z-index: 10;
+  min-width: 11rem;
+}
