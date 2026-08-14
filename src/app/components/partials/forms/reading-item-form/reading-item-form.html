@@ -1,8 +1,4 @@
 <form [formGroup]="addReadingItemForm" (submit)="onSubmit()">
-  <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
-    <p class="text-secondary mb-0">Capture a publication and keep your reading list organized.</p>
-  </div>
-
   <div class="row g-3">
     <div class="col-12 col-xl-7">
       <label class="form-label fw-medium" for="title">Title</label>
@@ -32,13 +28,13 @@
           addReadingItemForm.get('title')?.errors?.['minlength'] &&
           addReadingItemForm.get('title')?.touched
         ) {
-          Minimum 10 characters
+          Minimum 1 characters
         }
         @if (
           addReadingItemForm.get('title')?.errors?.['maxlength'] &&
           addReadingItemForm.get('title')?.touched
         ) {
-          Maximum 30 characters
+          Maximum 150 characters
         }
       </div>
     </div>
@@ -73,7 +69,7 @@
           addReadingItemForm.get('subtitle')?.errors?.['maxlength'] &&
           addReadingItemForm.get('subtitle')?.touched
         ) {
-          Maximum 30 characters
+          Maximum 150 characters
         }
       </div>
     </div>
@@ -164,7 +160,7 @@
       </div>
     </div>
 
-    <div class="col-12 col-md-4">
+    <div class="col-12 col-md-3">
       <label class="form-label fw-medium" for="year-published">Year published</label>
       <input
         type="text"
@@ -194,7 +190,39 @@
         }
       </div>
     </div>
-    <div class="col-12 col-md-8">
+    <div class="col-12 col-md-4">
+      <label class="form-label fw-medium" for="type">Type</label>
+      <input
+        type="text"
+        name="type"
+        class="form-control"
+        id="type"
+        formControlName="type"
+        [class.is-invalid]="
+          addReadingItemForm.get('type')?.invalid && addReadingItemForm.get('type')?.touched
+        "
+      />
+      <div
+        class="invalid-feedback d-block feedback-height-override"
+        [class.invisible]="
+          !(addReadingItemForm.get('type')?.invalid && addReadingItemForm.get('type')?.touched)
+        "
+      >
+        @if (
+          addReadingItemForm.get('type')?.errors?.['minlength'] &&
+          addReadingItemForm.get('type')?.touched
+        ) {
+          Minimum 5 characters
+        }
+        @if (
+          addReadingItemForm.get('type')?.errors?.['maxlength'] &&
+          addReadingItemForm.get('type')?.touched
+        ) {
+          Maximum 30 characters
+        }
+      </div>
+    </div>
+    <div class="col-12 col-md-5">
       <label class="form-label fw-medium" for="tag">Tags</label>
       <input
         type="text"

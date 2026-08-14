@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, input, OnInit, output } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -6,7 +6,10 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import dateValidator from '../../../../validators/date-validator';
+import { ReadingItemsService } from '../../../../services/reading-items/reading-items';
+import { CreateReadingItemRequest } from '../../../../interfaces/CreateReadingItemRequest';
+import { ReadingItem } from '../../../../interfaces/ReadingItem';
+import { Tag } from '../../../../interfaces/Tag';
 
 @Component({
   selector: 'app-reading-item-form',
@@ -14,25 +17,81 @@ import dateValidator from '../../../../validators/date-validator';
   templateUrl: './reading-item-form.html',
   styleUrl: './reading-item-form.css',
 })
-export class ReadingItemForm {
+export class ReadingItemForm implements OnInit {
+  private readingItemsService = inject(ReadingItemsService);
+
+  readingItem = input<ReadingItem>();
+
+  submitted = output();
+
+  ngOnInit() {
+    this.addReadingItemForm.patchValue({
+      title: this.readingItem()?.title,
+      subtitle: this.readingItem()?.subtitle,
+      yearPublished: this.readingItem()?.year_published,
+      firstName: this.readingItem()?.authors[0]?.first_name,
+      lastName: this.readingItem()?.authors[0]?.last_name,
+      type: this.readingItem()?.type,
+      tags: this.readingItem()
+        ?.tags.map((tag) => tag.name)
+        .join(', '),
+    });
+  }
+
   addReadingItemForm = new FormGroup({
-    title: new FormControl('', [
-      Validators.required,
-      Validators.minLength(10),
-      Validators.maxLength(30),
-    ]),
+    title: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(1), Validators.maxLength(150)],
+    }),
     subtitle: new FormControl('', [Validators.minLength(10), Validators.maxLength(30)]),
-    yearPublished: new FormControl<Date | null>(null, [dateValidator()]),
+    yearPublished: new FormControl<number | null>(null),
     firstName: new FormControl('', [Validators.minLength(2), Validators.maxLength(30)]),
-    lastName: new FormControl('', [
-      Validators.required,
-      Validators.minLength(2),
-      Validators.maxLength(30),
-    ]),
+    lastName: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(2), Validators.maxLength(30)],
+    }),
+    type: new FormControl('', [Validators.minLength(5), Validators.maxLength(30)]),
     tags: new FormControl('', [Validators.minLength(5), Validators.maxLength(30)]),
   });
 
+  buildTagArray(tags: string | null) {
+    const tagsArray = tags?.split(', ');
+    const tagsFinalArray: (never[] | { name: string })[] | undefined = tagsArray?.map((tagName) =>
+      tagName ? { name: tagName } : [],
+    );
+    return tagsFinalArray ?? [];
+  }
+
   onSubmit() {
-    console.log(this.addReadingItemForm.value);
+    const formValues = this.addReadingItemForm.getRawValue();
+    const readingItem: CreateReadingItemRequest = {
+      title: formValues.title,
+      subtitle: formValues.subtitle,
+      year_published: formValues.yearPublished,
+      authors: [
+        {
+          first_name: formValues.firstName,
+          last_name: formValues.lastName,
+        },
+      ],
+      // TODO : set up a function to get the tags as an array of strings and loop over it to serialize it.
+      tags: formValues.tags
+        ? [
+            {
+              name: formValues.tags,
+            },
+          ]
+        : [],
+    };
+
+    console.log(this.buildTagArray(formValues.tags));
+    // this.readingItemsService.createReadingItem(readingItem).subscribe({
+    //   next: () => {
+    //     this.submitted.emit();
+    //   },
+    //   error: (error) => {
+    //     console.error('Create failed:', error);
+    //   },
+    // });
   }
 }
