@@ -8,11 +8,5 @@ export interface CreateReadingItemRequest {
       last_name: string;
     },
   ];
-  tags:
-    | [
-        {
-          name: string | null;
-        },
-      ]
-    | [];
+  tags: { name: string }[];
 }

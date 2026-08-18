@@ -23,9 +23,8 @@ export class ReadingItemsService {
     return this.http.post<ReadingItem>(`${this.apiUrl}reading-items/`, payload);
   }
 
-  updateReadingItem(payload: UpdateReadingItemRequest) {
-    console.log(payload);
-    return this.http.put<ReadingItem>(`${this.apiUrl}reading-items/${payload.id}/`, payload);
+  updateReadingItem(id: number | undefined, payload: CreateReadingItemRequest) {
+    return this.http.put<ReadingItem>(`${this.apiUrl}reading-items/${id}/`, payload);
   }
 
   deleteReadingItem(id: number) {

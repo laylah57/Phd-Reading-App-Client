@@ -9,11 +9,5 @@ export interface UpdateReadingItemRequest {
       last_name: string;
     },
   ];
-  tags:
-    | [
-        {
-          name: string | null;
-        },
-      ]
-    | [];
+  tags: { name: string }[];
 }

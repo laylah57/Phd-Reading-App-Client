@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, output } from '@angular/core';
+import { Component, inject, input, OnInit, output, signal } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -9,7 +9,7 @@ import {
 import { ReadingItemsService } from '../../../../services/reading-items/reading-items';
 import { CreateReadingItemRequest } from '../../../../interfaces/CreateReadingItemRequest';
 import { ReadingItem } from '../../../../interfaces/ReadingItem';
-import { Tag } from '../../../../interfaces/Tag';
+import { UpdateReadingItemRequest } from '../../../../interfaces/UpdateReadingItemRequest';
 
 @Component({
   selector: 'app-reading-item-form',
@@ -50,16 +50,16 @@ export class ReadingItemForm implements OnInit {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(2), Validators.maxLength(30)],
     }),
-    type: new FormControl('', [Validators.minLength(5), Validators.maxLength(30)]),
+    type: new FormControl('', [Validators.minLength(2), Validators.maxLength(30)]),
     tags: new FormControl('', [Validators.minLength(5), Validators.maxLength(30)]),
   });
 
-  buildTagArray(tags: string | null) {
-    const tagsArray = tags?.split(', ');
-    const tagsFinalArray: (never[] | { name: string })[] | undefined = tagsArray?.map((tagName) =>
-      tagName ? { name: tagName } : [],
-    );
-    return tagsFinalArray ?? [];
+  buildTagArray(tags: string | null): { name: string }[] {
+    if (!tags) {
+      return [];
+    }
+
+    return tags.split(',').map((tagName) => ({ name: tagName }));
   }
 
   onSubmit() {
@@ -74,24 +74,33 @@ export class ReadingItemForm implements OnInit {
           last_name: formValues.lastName,
         },
       ],
-      // TODO : set up a function to get the tags as an array of strings and loop over it to serialize it.
-      tags: formValues.tags
-        ? [
-            {
-              name: formValues.tags,
-            },
-          ]
-        : [],
+      tags: this.buildTagArray(formValues.tags),
     };
 
-    console.log(this.buildTagArray(formValues.tags));
-    // this.readingItemsService.createReadingItem(readingItem).subscribe({
-    //   next: () => {
-    //     this.submitted.emit();
-    //   },
-    //   error: (error) => {
-    //     console.error('Create failed:', error);
-    //   },
-    // });
+    if (this.readingItem()?.id) {
+      this.updateReadingItem(this.readingItem()?.id, readingItem);
+    } else {
+      this.createReadingItem(readingItem);
+    }
+  }
+
+  createReadingItem(readingItem: CreateReadingItemRequest) {
+    this.readingItemsService.createReadingItem(readingItem).subscribe({
+      next: () => {
+        this.submitted.emit();
+      },
+      error: (error) => {
+        console.error('Create failed:', error);
+      },
+    });
+  }
+
+  updateReadingItem(id: number | undefined, readingItem: CreateReadingItemRequest) {
+    this.readingItemsService.updateReadingItem(id, readingItem).subscribe({
+      next: () => {
+        this.submitted.emit();
+      },
+      error: (error) => console.error('Update failed:', error),
+    });
   }
 }
