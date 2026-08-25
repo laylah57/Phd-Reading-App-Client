@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {
   CdkDrag,
   CdkDragDrop, CdkDragPlaceholder,
@@ -9,6 +9,7 @@ import {
 } from '@angular/cdk/drag-drop';
 import {ReadingItemsService} from '../../../services/reading-items/reading-items';
 import {AsyncPipe, UpperCasePipe} from '@angular/common';
+import {ReadingItem} from '../../../interfaces/ReadingItem';
 
 @Component({
   selector: 'app-reading-kanban',
@@ -16,55 +17,27 @@ import {AsyncPipe, UpperCasePipe} from '@angular/common';
   templateUrl: './reading-kanban.html',
   styleUrl: './reading-kanban.css',
 })
-export class ReadingKanban {
+export class ReadingKanban implements OnInit {
   private readingItemsService = inject(ReadingItemsService);
 
-  readingItems$ = this.readingItemsService.getAllReadingItems();
+  readingItems = signal<ReadingItem[]>([])
+  toRead = signal<ReadingItem[]>([])
+  reading = signal<ReadingItem[]>([]);
+  completed = signal<ReadingItem[]>([]);
 
-  toRead = [
-    {
-      id: 1,
-      title: 'Designing Data-Intensive Applications',
-      status: 'to_read',
-    },
-    {
-      id: 2,
-      title: 'The Craft of Research',
-      status: 'to_read',
-    },
-  ];
+  ngOnInit() {
+    this.readingItemsService.getAllReadingItems().subscribe({
+      next: readingItems => {
+        this.readingItems.set(readingItems);
+        this.toRead.set(readingItems.filter(item => item.status === "to_read"));
+        this.reading.set(readingItems.filter(item => item.status === "reading"));
+        this.completed.set(readingItems.filter(item => item.status === "completed"));
+      },
+      error: err => console.error(err),
+    })
+  }
 
-  reading = [
-    {
-      id: 3,
-      title: 'How to Read a Paper',
-      status: 'reading',
-    },
-    {
-      id: 4,
-      title: 'Writing Science',
-      status: 'reading',
-    },
-  ];
-
-  finished = [
-    {
-      id: 5,
-      title: 'The Visual Display of Quantitative Information',
-      status: 'finished',
-    },
-    {
-      id: 6,
-      title: 'The Structure of Scientific Revolutions',
-      status: 'finished',
-    },
-  ];
-
-  drop(event: CdkDragDrop<({ id: number; title: string; status: string } | {
-    id: number;
-    title: string;
-    status: string
-  })[], any>) {
+  drop(event: CdkDragDrop<ReadingItem[]>) {
     if(event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex)
     } else {
@@ -74,6 +47,9 @@ export class ReadingKanban {
         event.previousIndex,
         event.currentIndex
       )
+      this.readingItemsService.updateReadingItemStatus(event.container.data[0].id, event.container.id).subscribe({
+        error: err => console.error(err)
+      })
     }
   }
 }

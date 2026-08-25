@@ -29,4 +29,8 @@ export class ReadingItemsService {
   deleteReadingItem(id: number) {
     return this.http.delete<ReadingItem>(`${this.apiUrl}reading-items/${id}/`);
   }
+
+  updateReadingItemStatus(id:number, status:string) {
+    return this.http.patch(`${this.apiUrl}reading-items/${id}/`, {"status": status})
+  }
 }

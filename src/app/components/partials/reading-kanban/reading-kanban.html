@@ -5,15 +5,19 @@
         To Read
       </div>
       <div
+        id="to_read"
         cdkDropList
         class="cdk-drop-list"
-        [cdkDropListData]="toRead"
+        [cdkDropListData]="toRead()"
         (cdkDropListDropped)="drop($event)"
       >
-        @for(item of toRead; track item.id) {
+        @for (readingItem of toRead(); track readingItem.id) {
           <div class="bg-white shadow-sm rounded p-3" cdkDrag>
              <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
-            {{ item.title }}
+              <p class="fw-semibold m-0">{{ readingItem.title }}</p>
+              @for (author of readingItem.authors; track author.id) {
+                <p class="fst-italic m-0 text-secondary">{{author.first_name}} {{author.last_name | uppercase}}</p>
+              }
           </div>
         }
       </div>
@@ -25,15 +29,19 @@
         Reading
       </div>
       <div
+        id="reading"
         cdkDropList
         class="cdk-drop-list"
-        [cdkDropListData]="reading"
+        [cdkDropListData]="reading()"
         (cdkDropListDropped)="drop($event)"
       >
-        @for(item of reading; track item.id) {
+        @for (readingItem of reading(); track readingItem.id) {
           <div class="bg-white shadow-sm rounded p-3" cdkDrag>
-             <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
-            {{ item.title }}
+            <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
+              <p class="fw-semibold m-0">{{ readingItem.title }}</p>
+              @for (author of readingItem.authors; track author.id) {
+                <p class="fst-italic m-0 text-secondary">{{author.first_name}} {{author.last_name | uppercase}}</p>
+              }
           </div>
         }
       </div>
@@ -42,18 +50,22 @@
   <div class="col-4">
     <div class="p-2 bg-col-light rounded h-100">
       <div class="border border-primary bg-white p-3 shadow-sm rounded fs-4 text-center">
-        Finished
+        Completed
       </div>
       <div
+        id="completed"
         cdkDropList
         class="cdk-drop-list"
-        [cdkDropListData]="finished"
+        [cdkDropListData]="completed()"
         (cdkDropListDropped)="drop($event)"
       >
-        @for(item of finished; track item.id) {
+        @for (readingItem of completed(); track readingItem.id) {
           <div class="bg-white shadow-sm rounded p-3" cdkDrag>
-             <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
-            {{ item.title }}
+            <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
+            <p class="fw-semibold m-0">{{ readingItem.title }}</p>
+            @for (author of readingItem.authors; track author.id) {
+              <p class="fst-italic m-0 text-secondary">{{author.first_name}} {{author.last_name | uppercase}}</p>
+            }
           </div>
         }
       </div>
