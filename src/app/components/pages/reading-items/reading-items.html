@@ -9,7 +9,6 @@
       Add reading item
     </button>
   </div>
-
   <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
       <thead class="table-light">
@@ -79,6 +78,6 @@
 
 @if (showReadingItem()) {
   <app-modal (closed)="closeReadingItem()" modalTitle="Reading Item" modalHtmlId="reading-item-title">
-    <app-reading-item (deleted)="closeReadingItem()" [readingItemId]="selectedReadingItemId()" />
+    <app-reading-item (itemUpdated)="closeReadingItem()" (deleted)="closeReadingItem()" [readingItemId]="selectedReadingItemId()" />
   </app-modal>
 }

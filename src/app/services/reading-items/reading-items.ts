@@ -2,7 +2,6 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ReadingItem } from '../../interfaces/ReadingItem';
 import { CreateReadingItemRequest } from '../../interfaces/CreateReadingItemRequest';
-import { UpdateReadingItemRequest } from '../../interfaces/UpdateReadingItemRequest';
 
 @Injectable({
   providedIn: 'root',

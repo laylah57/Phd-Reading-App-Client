@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import {Component, inject, output, signal} from '@angular/core';
 import { ReadingItemsService } from '../../../services/reading-items/reading-items';
 import { AsyncPipe, UpperCasePipe } from '@angular/common';
 import getStatusLabel from '../../../utils/status-label';

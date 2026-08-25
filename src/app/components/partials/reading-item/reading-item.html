@@ -95,7 +95,7 @@
 
   @if(showUpdateReadingItem()) {
     <app-modal (closed)="cancelEdit()">
-      <app-reading-item-form [readingItem]="readingItem"></app-reading-item-form>
+      <app-reading-item-form (submitted)="handleUpdated()" [readingItem]="readingItem"></app-reading-item-form>
     </app-modal>
   }
 }

@@ -9,4 +9,5 @@ export interface CreateReadingItemRequest {
     },
   ];
   tags: { name: string }[];
+  type: string | null;
 }

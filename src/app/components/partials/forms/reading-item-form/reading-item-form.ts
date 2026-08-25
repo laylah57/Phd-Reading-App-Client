@@ -9,7 +9,6 @@ import {
 import { ReadingItemsService } from '../../../../services/reading-items/reading-items';
 import { CreateReadingItemRequest } from '../../../../interfaces/CreateReadingItemRequest';
 import { ReadingItem } from '../../../../interfaces/ReadingItem';
-import { UpdateReadingItemRequest } from '../../../../interfaces/UpdateReadingItemRequest';
 
 @Component({
   selector: 'app-reading-item-form',
@@ -75,6 +74,7 @@ export class ReadingItemForm implements OnInit {
         },
       ],
       tags: this.buildTagArray(formValues.tags),
+      type: formValues.type,
     };
 
     if (this.readingItem()?.id) {

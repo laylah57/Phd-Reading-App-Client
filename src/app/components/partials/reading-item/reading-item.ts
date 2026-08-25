@@ -21,6 +21,8 @@ export class ReadingItem {
   showDeleteConfirmation = signal(false);
   showUpdateReadingItem = signal(false);
 
+  itemUpdated = output();
+
   readingItemId = input.required<number>();
 
   deleted = output();
@@ -36,10 +38,6 @@ export class ReadingItem {
 
   cancelEdit() {
     this.showUpdateReadingItem.set(false);
-  }
-
-  handleEdit() {
-    return;
   }
 
   // Confirm delete modal
@@ -61,5 +59,10 @@ export class ReadingItem {
         console.error('Delete failed:', error);
       },
     });
+  }
+
+  handleUpdated() {
+    this.itemUpdated.emit();
+    this.showUpdateReadingItem.set(false);
   }
 }
