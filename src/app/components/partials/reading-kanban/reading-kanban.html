@@ -1,0 +1,62 @@
+<div class="row h-100 gx-2" cdkDropListGroup>
+  <div class="col-4">
+    <div class="p-2 bg-col-light rounded h-100">
+      <div class="border border-primary bg-white p-3 shadow-sm rounded fs-4 text-center">
+        To Read
+      </div>
+      <div
+        cdkDropList
+        class="cdk-drop-list"
+        [cdkDropListData]="toRead"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for(item of toRead; track item.id) {
+          <div class="bg-white shadow-sm rounded p-3" cdkDrag>
+             <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
+            {{ item.title }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="p-2 bg-col-light rounded h-100">
+      <div class="border border-primary bg-white p-3 shadow-sm rounded fs-4 text-center">
+        Reading
+      </div>
+      <div
+        cdkDropList
+        class="cdk-drop-list"
+        [cdkDropListData]="reading"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for(item of reading; track item.id) {
+          <div class="bg-white shadow-sm rounded p-3" cdkDrag>
+             <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
+            {{ item.title }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="p-2 bg-col-light rounded h-100">
+      <div class="border border-primary bg-white p-3 shadow-sm rounded fs-4 text-center">
+        Finished
+      </div>
+      <div
+        cdkDropList
+        class="cdk-drop-list"
+        [cdkDropListData]="finished"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for(item of finished; track item.id) {
+          <div class="bg-white shadow-sm rounded p-3" cdkDrag>
+             <div class="bg-warning-subtle rounded p-4" *cdkDragPlaceholder></div>
+            {{ item.title }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
