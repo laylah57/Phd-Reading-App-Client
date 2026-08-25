@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import {Component, inject, signal} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { Auth } from '../../../services/auth/auth';
@@ -14,6 +14,8 @@ export class Login {
   private auth = inject(Auth);
   private router = inject(Router);
 
+  isFailedAuth = signal(false);
+
   loginForm = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]), // Decide what should be the minimum length
     // of the username
@@ -21,6 +23,7 @@ export class Login {
   });
 
   onSubmit() {
+    this.isFailedAuth.set(false)
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched(); // Errors appear on all fields if submit button clicked while invalid
       return;
@@ -33,10 +36,18 @@ export class Login {
           this.auth.saveTokens(tokens);
           this.auth.getCurrentUser().subscribe({
             next: () => this.router.navigate(['']),
-            error: (error) => console.error(error),
+            error: (error) => {
+              console.error(error)
+            },
           });
         },
-        error: (error) => console.error(error),
+        error: (error) => {
+          console.error(error)
+          if(error.status === 401) {
+            console.log("Wrong credentials")
+            this.isFailedAuth.set(true)
+          }
+        },
       });
     }
   }
